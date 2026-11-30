@@ -1,0 +1,29 @@
+version: 2
+
+builds:
+  - main: ./cmd/pm3dbg
+    binary: pm3dbg
+    env:
+      - CGO_ENABLED=0
+    goos: [linux]
+    goarch: [arm]
+    goarm: ["7"]
+    flags: [-trimpath]
+    ldflags: [-s -w]
+    hooks:
+      post:
+        - cmd: sh usb/mkimage.sh {{ .Path }} dist/pm3dbg_{{ .Version }}_mp_sd.img.gz
+
+archives:
+  - formats: [binary]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_linux_armv7"
+
+checksum:
+  name_template: checksums.txt
+
+release:
+  extra_files:
+    - glob: dist/pm3dbg_*_mp_sd.img.gz
+
+changelog:
+  use: github
