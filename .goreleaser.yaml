@@ -20,6 +20,8 @@ archives:
 
 checksum:
   name_template: checksums.txt
+  extra_files:
+    - glob: dist/pm3dbg_*_mp_sd.img.gz
 
 release:
   extra_files:
